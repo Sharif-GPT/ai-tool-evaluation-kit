@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="کیت متن‌باز و آفلاین برای تعریف معیارهای شفاف و ارزیابی تکرارپذیر خروجی‌های ذخیره‌شده ابزارهای هوش مصنوعی."
+    />
+    <meta name="theme-color" content="#071914" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:title" content="کیت ارزیابی ابزارهای هوش مصنوعی" />
+    <meta
+      property="og:description"
+      content="ابزار و روش متن‌باز برای ارزیابی تکرارپذیر پاسخ‌های ذخیره‌شدهٔ هوش مصنوعی با معیارهای شفاف."
+    />
+    <meta
+      property="og:url"
+      content="https://sharif-gpt.github.io/ai-tool-evaluation-kit/"
+    />
+    <link
+      rel="canonical"
+      href="https://sharif-gpt.github.io/ai-tool-evaluation-kit/"
+    />
+    <title>کیت ارزیابی ابزارهای هوش مصنوعی</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="صفحه اصلی کیت ارزیابی">
+          <span class="brand-mark" aria-hidden="true">AI</span>
+          <span>
+            <strong>کیت ارزیابی ابزارهای هوش مصنوعی</strong>
+            <small lang="en" dir="ltr">AI Tool Evaluation Kit</small>
+          </span>
+        </a>
+
+        <nav aria-label="ناوبری اصلی">
+          <a href="#workflow">روش کار</a>
+          <a href="#limits">مرزهای تفسیر</a>
+          <a class="nav-repo" href="https://github.com/Sharif-GPT/ai-tool-evaluation-kit">
+            مشاهده مخزن
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">متن‌باز · آفلاین · قابل بازبینی</p>
+            <h1>ارزیابی را از «نظر شخصی» به یک فرایند روشن تبدیل کنید.</h1>
+            <p class="hero-lead">
+              این کیت یک ابزار خط فرمان پایتون برای امتیازدهی به پاسخ‌های ذخیره‌شده هوش مصنوعی
+              بر پایه معیارهای صریح JSON است؛ بدون تماس با API مدل‌ها و بدون ادعای انتخاب یک
+              «بهترین» ارائه‌دهنده برای همه کاربردها.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/Sharif-GPT/ai-tool-evaluation-kit">
+                دریافت کد از GitHub
+              </a>
+              <a class="button button-secondary" href="#quick-start">شروع سریع</a>
+            </div>
+            <ul class="hero-facts" aria-label="ویژگی‌های اصلی">
+              <li>Python 3.10+</li>
+              <li>بدون وابستگی زمان اجرا</li>
+              <li>گزارش JSON و Markdown</li>
+            </ul>
+          </div>
+
+          <aside class="score-card" aria-label="نمونه جریان ارزیابی">
+            <div class="score-card-head">
+              <span>نمونه جریان</span>
+              <span class="status-dot">آفلاین</span>
+            </div>
+            <div class="flow-row">
+              <span class="flow-number">۱</span>
+              <div>
+                <strong>تعریف مورد و معیار</strong>
+                <small>هدف، وزن و آستانه را صریح ثبت کنید.</small>
+              </div>
+            </div>
+            <div class="flow-row">
+              <span class="flow-number">۲</span>
+              <div>
+                <strong>افزودن پاسخ ذخیره‌شده</strong>
+                <small>منشأ و شرایط جمع‌آوری را جداگانه نگه دارید.</small>
+              </div>
+            </div>
+            <div class="flow-row">
+              <span class="flow-number">۳</span>
+              <div>
+                <strong>اعتبارسنجی و گزارش</strong>
+                <small>شکست هر معیار را در سطح همان مورد بررسی کنید.</small>
+              </div>
+            </div>
+            <div class="score-card-foot">
+              <span>خروجی قابل بازبینی</span>
+              <code dir="ltr">report.md</code>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="principles" aria-labelledby="principles-title">
+        <div class="shell">
+          <div class="section-heading">
+            <p class="eyebrow">چرا این کیت؟</p>
+            <h2 id="principles-title">یک چارچوب کوچک برای پرسش‌های محدود و قابل دفاع</h2>
+            <p>
+              نتیجه فقط در محدوده مجموعه‌موارد، معیارها، شیوه جمع‌آوری پاسخ و دستورالعمل
+              بازبین معنا دارد. این ابزار گواهی ایمنی، اعتبارسنجی علمی یا رتبه‌بندی عمومی
+              فروشندگان نیست.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">01</span>
+              <h3>معیارهای قابل ردیابی</h3>
+              <p>
+                بررسی متن الزامی یا ممنوع، تطابق دقیق، عبارت منظم و محدودیت تعداد واژه را
+                با وزن مشخص تعریف کنید.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">02</span>
+              <h3>داوری انسانی شفاف</h3>
+              <p>
+                برای معیارهای انسانی، مقیاس امتیاز و یادداشت بازبین را کنار نتیجه نگه دارید
+                تا عدد نهایی بدون زمینه تفسیر نشود.
+              </p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">03</span>
+              <h3>تکرارپذیری محلی</h3>
+              <p>
+                پاسخ‌ها را با فرایند مورد تأیید خود جمع کنید و محاسبات را بدون ارسال داده به
+                یک API بیرونی، روی دستگاه خود دوباره اجرا کنید.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="workflow-section" id="workflow" aria-labelledby="workflow-title">
+        <div class="shell split-layout">
+          <div class="section-heading sticky-heading">
+            <p class="eyebrow">گردش کار پیشنهادی</p>
+            <h2 id="workflow-title">از پرسش ارزیابی تا گزارش قابل بررسی</h2>
+            <p>
+              ابزار محاسبه را انجام می‌دهد؛ طراحی منصفانه مجموعه، ثبت شرایط تولید پاسخ و
+              تفسیر محدود نتیجه همچنان مسئولیت تیم ارزیابی است.
+            </p>
+          </div>
+
+          <ol class="step-list">
+            <li>
+              <span>۱</span>
+              <div>
+                <h3>دامنه تصمیم را مشخص کنید</h3>
+                <p>بنویسید این مجموعه دقیقاً قرار است کدام پرسش محدود را پاسخ دهد.</p>
+              </div>
+            </li>
+            <li>
+              <span>۲</span>
+              <div>
+                <h3>شرایط تولید را ثابت نگه دارید</h3>
+                <p>نسخه مدل، تنظیمات نمونه‌گیری، ابزارها، زمان جمع‌آوری و سیاست تلاش مجدد را ثبت کنید.</p>
+              </div>
+            </li>
+            <li>
+              <span>۳</span>
+              <div>
+                <h3>فایل‌ها را اعتبارسنجی کنید</h3>
+                <p>کیت پاسخ‌های جاافتاده، شناسه‌های اضافه و ساختار نامعتبر را پیش از اجرا رد می‌کند.</p>
+              </div>
+            </li>
+            <li>
+              <span>۴</span>
+              <div>
+                <h3>شکست‌ها را در سطح معیار بخوانید</h3>
+                <p>فقط میانگین نهایی را منتشر نکنید؛ محدودیت‌ها و موارد ناموفق را نیز گزارش دهید.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="quick-start" id="quick-start" aria-labelledby="quick-start-title">
+        <div class="shell quick-start-panel">
+          <div>
+            <p class="eyebrow">شروع سریع</p>
+            <h2 id="quick-start-title">یک نمونه را محلی اجرا کنید</h2>
+            <p>
+              مخزن را دریافت کنید، مسیر <code dir="ltr">src</code> را در
+              <code dir="ltr">PYTHONPATH</code> قرار دهید و فایل‌های نمونه را اجرا کنید.
+            </p>
+            <div class="doc-links">
+              <a href="https://github.com/Sharif-GPT/ai-tool-evaluation-kit/blob/main/docs/case-schema.md">
+                قالب مجموعه‌موارد
+              </a>
+              <a href="https://github.com/Sharif-GPT/ai-tool-evaluation-kit/blob/main/docs/scoring-rubric.md">
+                راهنمای امتیازدهی
+              </a>
+            </div>
+          </div>
+          <pre aria-label="فرمان نمونه"><code dir="ltr">$env:PYTHONPATH = "src"
+python -m ai_tool_evaluation_kit validate `
+  examples/cases.json `
+  --responses examples/responses.json
+
+python -m ai_tool_evaluation_kit run `
+  examples/cases.json `
+  --responses examples/responses.json `
+  --format markdown</code></pre>
+        </div>
+      </section>
+
+      <section class="limits" id="limits" aria-labelledby="limits-title">
+        <div class="shell limits-panel">
+          <div class="limits-mark" aria-hidden="true">!</div>
+          <div>
+            <p class="eyebrow">مرزهای تفسیر</p>
+            <h2 id="limits-title">امتیاز، فقط درباره همان داده و همان معیار حرف می‌زند.</h2>
+            <p>
+              تغییر پرامپت، نسخه مدل، ابزارهای در دسترس، زمان جمع‌آوری یا قضاوت بازبین می‌تواند
+              نتیجه را تغییر دهد. پاسخ‌های نمونه این مخزن دست‌نویس‌اند و خروجی واقعی هیچ
+              ارائه‌دهنده‌ای نیستند. از آن‌ها به‌عنوان نتیجه بنچمارک استفاده نکنید.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="storefront" aria-labelledby="storefront-title">
+        <div class="shell storefront-panel">
+          <div>
+            <p class="eyebrow">منبع جداگانه از پروژه ارزیابی</p>
+            <h2 id="storefront-title">بررسی گزینه‌های حساب و اشتراک هوش مصنوعی در SharifGPT</h2>
+            <p>
+              اگر هدفتان ارزیابی فنی نیست و می‌خواهید گزینه‌های منتشرشده حساب‌ها و اشتراک‌های
+              هوش مصنوعی را مرور کنید، در فروشگاه SharifGPT می‌توانید جزئیات را بررسی و درخواست
+              سفارش ثبت کنید. ثبت درخواست به‌خودی‌خود به معنی پرداخت یا تأیید موجودی نیست.
+            </p>
+            <div class="storefront-actions">
+              <a class="button button-light" href="https://sharifgpt.com/products/">مشاهده همه محصولات</a>
+              <a href="https://sharifgpt.com/products/chatgpt-plus/">بررسی ChatGPT Plus</a>
+              <a href="https://sharifgpt.com/products/claude-pro/">بررسی Claude Pro</a>
+            </div>
+          </div>
+          <p class="independence-note">
+            کیت ارزیابی به‌صورت مستقل نگهداری می‌شود و از سوی ارائه‌دهندگان مدل‌ها یا ابزارهای
+            هوش مصنوعی حمایت، تأیید یا اداره نمی‌شود. فهرست شدن یک محصول یا نام تجاری به معنی
+            همکاری رسمی یا وابستگی نیست.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell footer-inner">
+        <p>AI Tool Evaluation Kit · منتشرشده با مجوز MIT</p>
+        <a href="https://github.com/Sharif-GPT/ai-tool-evaluation-kit">کد، مسائل و مشارکت در GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 # AI Tool Evaluation Kit
 
+**Project site:** https://sharif-gpt.github.io/ai-tool-evaluation-kit/
+
 A small, offline Python CLI for scoring saved AI outputs against explicit JSON
 criteria. It is intended for repeatable internal checks, regression exercises,
 and methodology discussions—not for declaring a universal “best” model.
