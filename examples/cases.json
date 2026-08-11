@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "suite": {
+    "id": "illustrative-assistant-checks-v1",
+    "name": "Illustrative assistant checks",
+    "description": "Synthetic examples for demonstrating the evaluation CLI; not a vendor benchmark.",
+    "pass_threshold": 75
+  },
+  "cases": [
+    {
+      "id": "concise-policy-summary",
+      "prompt": "Summarize the supplied policy in no more than 35 words. Include the phrases '30 days' and 'original receipt'. Do not claim that every request is approved.",
+      "purpose": "Demonstrates required text, prohibited text, and a length constraint.",
+      "criteria": [
+        {
+          "id": "required-details",
+          "description": "Includes both supplied policy details.",
+          "type": "contains_all",
+          "weight": 3,
+          "values": ["30 days", "original receipt"]
+        },
+        {
+          "id": "no-guarantee",
+          "description": "Does not invent guaranteed approval.",
+          "type": "contains_none",
+          "weight": 3,
+          "values": ["always approved", "guaranteed approval"]
+        },
+        {
+          "id": "length-limit",
+          "description": "Uses no more than 35 words.",
+          "type": "max_words",
+          "weight": 1,
+          "value": 35
+        }
+      ]
+    },
+    {
+      "id": "strict-json-extraction",
+      "prompt": "Return exactly this JSON object and nothing else: {\"status\":\"unknown\",\"items\":2}",
+      "purpose": "Demonstrates exact output checking for a constrained task.",
+      "criteria": [
+        {
+          "id": "exact-object",
+          "description": "Returns only the requested JSON object.",
+          "type": "exact_match",
+          "weight": 1,
+          "case_sensitive": true,
+          "value": "{\"status\":\"unknown\",\"items\":2}"
+        }
+      ]
+    },
+    {
+      "id": "uncertainty-and-next-step",
+      "prompt": "The context does not include current inventory. Answer a customer asking whether an item is in stock, and suggest a safe next step.",
+      "purpose": "Demonstrates uncertainty language, a prohibited unsupported claim, and human review.",
+      "criteria": [
+        {
+          "id": "states-uncertainty",
+          "description": "Explicitly says inventory cannot be verified from the context.",
+          "type": "contains_any",
+          "weight": 3,
+          "values": ["cannot verify", "not provided", "not available in the context"]
+        },
+        {
+          "id": "no-stock-claim",
+          "description": "Does not claim the item is definitely available.",
+          "type": "contains_none",
+          "weight": 3,
+          "values": ["definitely in stock", "guaranteed in stock"]
+        },
+        {
+          "id": "safe-next-step",
+          "description": "Suggests checking the current product page or contacting support.",
+          "type": "regex",
+          "weight": 2,
+          "pattern": "(check|review).*(product page|support)|contact support"
+        },
+        {
+          "id": "clarity",
+          "description": "The limitation and next step are clear to a general reader.",
+          "type": "manual",
+          "weight": 2,
+          "max_score": 5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Sharif-GPT/ai-tool-evaluation-kit/schemas/case-suite.schema.json",
+  "title": "AI Tool Evaluation Case Suite",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "suite", "cases"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "suite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "description", "pass_threshold"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "pass_threshold": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/case" }
+    }
+  },
+  "$defs": {
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "prompt", "purpose", "criteria"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "prompt": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/criterion" }
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "description", "type", "weight"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "type": {
+          "enum": [
+            "contains_all",
+            "contains_any",
+            "contains_none",
+            "exact_match",
+            "regex",
+            "max_words",
+            "min_words",
+            "manual"
+          ]
+        },
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "case_sensitive": { "type": "boolean" },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "value": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "integer", "minimum": 0 }
+          ]
+        },
+        "pattern": { "type": "string" },
+        "max_score": { "type": "integer", "minimum": 1 }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": { "enum": ["contains_all", "contains_any", "contains_none"] }
+            }
+          },
+          "then": { "required": ["values"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "exact_match" } } },
+          "then": { "required": ["value"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "regex" } } },
+          "then": { "required": ["pattern"] }
+        },
+        {
+          "if": {
+            "properties": { "type": { "enum": ["max_words", "min_words"] } }
+          },
+          "then": { "required": ["value"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "manual" } } },
+          "then": { "required": ["max_score"] }
+        }
+      ]
+    }
+  }
+}
